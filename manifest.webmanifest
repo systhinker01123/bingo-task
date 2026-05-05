@@ -1,0 +1,18 @@
+{
+  "name": "Bingo Task",
+  "short_name": "Bingo Task",
+  "description": "A kid-friendly task bingo app for daily routines.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f5ef",
+  "theme_color": "#4f8fd8",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

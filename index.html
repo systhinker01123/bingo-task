@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bingo Task</title>
+    <meta name="theme-color" content="#4f8fd8">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="icon.svg">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="top-bar" aria-label="Bingo Task controls">
+        <div>
+          <p class="eyebrow">Bingo Task</p>
+          <h1>Finish tasks. Make a bingo.</h1>
+        </div>
+        <div class="actions">
+          <label class="layout-picker">
+            <span>Layout</span>
+            <select id="boardSize" aria-label="Choose bingo board layout">
+              <option value="2">2 by 2</option>
+              <option value="3">3 by 3</option>
+              <option value="4">4 by 4</option>
+              <option value="5">5 by 5</option>
+            </select>
+          </label>
+          <button class="icon-button" id="shuffleTasks" type="button" aria-label="Shuffle tasks" title="Shuffle tasks">
+            <span aria-hidden="true">&#8635;</span>
+          </button>
+          <button class="text-button" id="resetBoard" type="button">Reset</button>
+        </div>
+      </section>
+
+      <section class="score-row" aria-label="Progress">
+        <div>
+          <span class="score-number" id="doneCount">0</span>
+          <span class="score-label">done</span>
+        </div>
+        <div>
+          <span class="score-number" id="bingoCount">0</span>
+          <span class="score-label">bingos</span>
+        </div>
+        <div>
+          <span class="score-number" id="starCount">0</span>
+          <span class="score-label">stars</span>
+        </div>
+      </section>
+
+      <p class="save-status" id="saveStatus" aria-live="polite">Saved for today</p>
+
+      <section class="board-wrap" aria-label="Task bingo board">
+        <div class="board" id="board"></div>
+      </section>
+
+      <section class="summary-grid" aria-label="Bingo summary">
+        <div class="summary-panel">
+          <div class="panel-head">
+            <h2>Daily Bingo</h2>
+            <span class="today-pill"><span id="todayBingos">0</span> today</span>
+          </div>
+          <div class="chart" id="historyChart" aria-label="Bingos made each day"></div>
+        </div>
+      </section>
+
+      <section class="editor" aria-label="Task editor">
+        <div class="editor-head">
+          <div class="editor-title">
+            <h2>Task List</h2>
+            <span class="task-total"><span id="taskTotal">9</span> tasks</span>
+          </div>
+          <button class="text-button small" id="saveTasks" type="button">Save Tasks</button>
+        </div>
+        <textarea id="taskInput" spellcheck="true" aria-label="Edit task list"></textarea>
+      </section>
+    </main>
+
+    <div class="celebration" id="celebration" aria-live="polite" aria-hidden="true">
+      <div class="celebration-box">
+        <p class="celebration-kicker">Bingo!</p>
+        <p class="celebration-title">Great job!</p>
+        <button class="text-button" id="closeCelebration" type="button">Keep Playing</button>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("service-worker.js");
+      }
+    </script>
+  </body>
+</html>
